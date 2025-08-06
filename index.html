@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bashiru Farm - Fresh Organic Produce</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-seedling"></i>
+                <span>Bashiru Organic Farm</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#products" class="nav-link">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#store" class="nav-link">Store</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Fresh Organic Produce</h1>
+            <p class="hero-subtitle">From our farm to your table - Experience the taste of nature's finest</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">Shop Now</button>
+                <button class="btn btn-secondary">Learn More</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="ee.jpg" alt="Fresh organic produce">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Bashiru Farm</h2>
+                <p>Committed to sustainable farming and organic produce since 1985</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Story</h3>
+                    <p>For over three decades, Bashiru Farm has been dedicated to providing the freshest, most nutritious organic produce to our community. We believe in sustainable farming practices that respect the environment and deliver exceptional quality.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h4>45+</h4>
+                            <p>Years of Experience</p>
+                        </div>
+                        <div class="stat">
+                            <h4>100%</h4>
+                            <p>Organic Certified</p>
+                        </div>
+                        <div class="stat">
+                            <h4>500+</h4>
+                            <p>Happy Customers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="mmm.jpg?height=400&width=500" alt="Farmer in field">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Fresh Products</h2>
+                <p>Handpicked daily for maximum freshness and flavor</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" data-id="1" data-name="Fresh Vegetables" data-price="3.99" data-image="/placeholder.svg?height=250&width=300">
+                    <img src="fresh veg.jpeg?height=250&width=300" alt="Fresh Vegetables">
+                    <div class="product-info">
+                        <h3>Fresh Vegetables</h3>
+                        <p>Crisp lettuce, juicy tomatoes, crunchy carrots, and more seasonal vegetables grown with care.</p>
+                        <div class="product-footer">
+                            <span class="price">$3.99/lb</span>
+                            <button class="btn btn-cart" onclick="addToCart(1, 'Fresh Vegetables', 3.99, '/placeholder.svg?height=250&width=300')">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="2" data-name="Organic Fruits" data-price="4.99" data-image="/placeholder.svg?height=250&width=300">
+                    <img src="imagefree.webp?height=250&width=300" alt="Organic Fruits">
+                    <div class="product-info">
+                        <h3>Organic Fruits</h3>
+                        <p>Sweet apples, citrus oranges, fresh berries, and seasonal fruits bursting with natural flavor.</p>
+                        <div class="product-footer">
+                            <span class="price">$4.99/lcrate</span>
+                            <button class="btn btn-cart" onclick="addToCart(2, 'Organic Fruits', 4.99, '/placeholder.svg?height=250&width=300')">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="3" data-name="Fresh Herbs" data-price="2.99" data-image="/placeholder.svg?height=250&width=300">
+                    <img src="mmaize.jpg?height=250&width=300" alt="Fresh Herbs">
+                    <div class="product-info">
+                        <h3>Fresh Corn</h3>
+                        <p>Aromatic Corn, Beans,Groundnuts, and others to enhance your culinary creations.</p>
+                        <div class="product-footer">
+                            <span class="price">$10.99/bag</span>
+                            <button class="btn btn-cart" onclick="addToCart(3, 'Fresh Herbs', 2.99, '/placeholder.svg?height=250&width=300')">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Farm Store Section -->
+    <section id="store" class="store">
+        <div class="container">
+            <div class="section-header">
+                <h2>Farm Store</h2>
+                <p>Browse our complete selection of fresh, organic products</p>
+            </div>
+            
+  <div class="slideshow-container">
+    <div class="slide" style="background-image: url('farm11.jpg');"></div>
+    <div class="slide" style="background-image: url('mma.jpg');"></div>
+    <div class="slide" style="background-image: url('mango 4.jpg');"></div>
+    <div class="slide" style="background-image: url('fresh veg.jpeg');"></div>
+
+    <div class="overlay-text">
+      <!-- Store Filters -->
+            <div class="store-filters">
+                <button class="filter-btn" data-category="all">All Products</button>
+                <button class="filter-btn" data-category="vegetables">Vegetables</button>
+                <button class="filter-btn" data-category="fruits">Fruits</button>
+                <button class="filter-btn" data-category="herbs">Herbs</button>
+                <button class="filter-btn" data-category="dairy">Dairy</button>
+                <button class="filter-btn" data-category="pantry">Pantry</button>
+            </div>
+             <!-- Search Bar -->
+            <div class="store-search">
+                <div class="search-container">
+                    <input type="text" id="storeSearch" placeholder="Search products...">
+                    <i class="fas fa-search"></i>
+                </div>
+           
+        </div>
+
+    </div>
+  </div>
+
+
+ </div><div class="store-grid" id="storeGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button class="btn btn-secondary" id="loadMoreBtn">Load More Products</button>
+            </div>
+            <!-- Store Grid -->
+            
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>More than just fresh produce - we're here to serve our community</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Farm Delivery</h3>
+                    <p>Fresh produce delivered directly to your doorstep. Weekly or bi-weekly delivery options available.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Farm Tours</h3>
+                    <p>Educational tours for families and schools. Learn about sustainable farming and organic practices.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Seasonal Events</h3>
+                    <p>Join us for harvest festivals, farmers markets, and seasonal celebrations throughout the year.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Organic Consulting</h3>
+                    <p>Expert advice on organic gardening, composting, and sustainable growing practices for home gardeners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Visit our farm, call us, or send a message - we'd love to hear from you!</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Visit Our Farm</h4>
+                            <p>123 Abonse Alemi Road<br>Abonse Alemi, ST 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Call Us</h4>
+                            <p>(555) 223-FARM<br>Mon-Sat: 8AM-6PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email Us</h4>
+                            <p>info@bashirufarm.com<br>orders@bashirufarm.com</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="Your Phone">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-seedling"></i>
+                        <span>Bashiru Farm</span>
+                    </div>
+                    <p>Providing fresh, organic produce to our community since 1985. Committed to sustainable farming and environmental stewardship.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#services">Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#">Fresh Vegetables</a></li>
+                        <li><a href="#">Organic Fruits</a></li>
+                        <li><a href="#">Fresh Herbs</a></li>
+                        <li><a href="#">Farm Eggs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Abonse Alemi Road,</p>
+                        <p><i class="fas fa-phone"></i> (+233) 549987651 -FARM</p>
+                        <p><i class="fas fa-envelope"></i> info@bashirufarm.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Green Bashiru Farm. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cartTotal">0.00</span></strong>
+            </div>
+            <button class="btn btn-primary btn-checkout" onclick="checkout()" disabled>
+                <i class="fas fa-credit-card"></i> Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <button class="close-modal" onclick="closeCheckout()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="checkout-form" id="checkoutForm">
+                    <div class="form-section">
+                        <h4>Contact Information</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" name="firstName" placeholder="First Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" name="lastName" placeholder="Last Name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" placeholder="Phone Number" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h4>Delivery Address</h4>
+                        <div class="form-group">
+                            <input type="text" name="address" placeholder="Street Address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" name="city" placeholder="City" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" name="state" placeholder="State" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" name="zipCode" placeholder="ZIP Code" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h4>Order Summary</h4>
+                        <div class="order-summary" id="orderSummary"></div>
+                        <div class="order-total">
+                            <strong>Total: $<span id="checkoutTotal">0.00</span></strong>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-check"></i> Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
